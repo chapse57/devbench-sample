@@ -17,7 +17,7 @@ The agent's instructions (`instruction.md`), code comments and test failure mess
 
 ## Where the task comes from
 
-It is based on a bug I actually fixed in my own project (x-metrics-pipeline, 2026-09). Run IDs were built from a **timestamp in seconds**, so two runs in the same second got the same ID.
+It is based on a bug I actually fixed in my own project (2026-09). Run IDs were built from a **timestamp in seconds**, so two runs in the same second got the same ID.
 
 The task adds three situations on top of that bug so it is not a one-line fix: retries, concurrent runs from a cron job on a backup server, and the clock going backwards after an NTP correction. All three are **settings made up for the task**.
 
@@ -129,6 +129,6 @@ In Windows Git Bash, prefix the commands with `MSYS_NO_PATHCONV=1` so the paths 
 
 ## Notes
 
-- I built this with heavy use of an AI tool (Claude). The source is the same-second run_id collision that actually happened in my project (x-metrics-pipeline); the task design, implementation, workaround checks and model calibration were done together with Claude. I ran the image build and the grading on Windows + Docker Desktop myself.
+- I built this with heavy use of an AI tool (Claude). The source is the same-second run_id collision that actually happened in my own project; the task design, implementation, workaround checks and model calibration were done together with Claude. I ran the image build and the grading on Windows + Docker Desktop myself.
 - `tests/test.sh` does not use `set -e`. If you branch on `$?` under `set -e`, as in the Harbor docs example, the script exits the moment pytest fails and the reward file is never written.
 - Grading looks only at CLI output. The tests touch the database directly only to recreate the "old-schema DB". So a solution passes with different table names or columns as long as it meets the requirements. In fact, Sonnet's second run solved it with a separate `run_order` table and still passed.
